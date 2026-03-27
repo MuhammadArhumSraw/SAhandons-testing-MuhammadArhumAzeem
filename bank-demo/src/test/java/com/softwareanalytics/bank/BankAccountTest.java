@@ -35,7 +35,6 @@ class BankAccountTest {
             assertFalse(acc.isFrozen());
         }
     }
-
     @Nested
     @DisplayName("deposit")
     class DepositTests {
@@ -58,7 +57,72 @@ class BankAccountTest {
             assertEquals(210.0, account.getBalance());
         }
     }
+    @Nested
 
+    @DisplayName("Transfer")
+    class TransferTests {
+
+        @Test
+        void transferHappyPath() {
+            BankAccount target = new BankAccount("Bob", 50);
+
+            account.transfer(target, 40);
+
+            assertEquals(60, account.getBalance());
+            assertEquals(90, target.getBalance());
+        }
+
+        @Test
+        void transferToNullThrows() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> account.transfer(null, 10));
+        }
+
+        @Test
+        void transferToSelfThrows() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> account.transfer(account, 10));
+        }
+    }
+    @Nested
+    @DisplayName("Freeze")
+    class FreezeTests {
+
+        @Test
+        void freezeAndUnfreeze() {
+            account.freeze();
+            assertTrue(account.isFrozen());
+
+            account.unfreeze();
+            assertFalse(account.isFrozen());
+        }
+    }
+    @Nested
+    @DisplayName("Interest")
+    class InterestTests {
+
+        @Test
+        void applyInterestPositiveBalance() {
+            account.applyMonthlyInterest(12); // 12% yearly
+
+            assertTrue(account.getBalance() > 100);
+        }
+
+        @Test
+        void applyInterestZeroBalance() {
+            BankAccount acc = new BankAccount("Bob", 0);
+
+            acc.applyMonthlyInterest(12);
+
+            assertEquals(0, acc.getBalance());
+        }
+
+        @Test
+        void negativeRateThrows() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> account.applyMonthlyInterest(-1));
+        }
+    }
     @Nested
     @DisplayName("withdraw")
     class WithdrawTests {
@@ -69,6 +133,18 @@ class BankAccountTest {
             account.withdraw(30.0);
 
             assertEquals(70.0, account.getBalance());
+        }
+        @Test
+        void withdrawZeroThrows() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> account.withdraw(0));
+        }
+
+        @Test
+        void withdrawWhenFrozenThrows() {
+            account.freeze();
+            assertThrows(IllegalStateException.class,
+                    () -> account.withdraw(10));
         }
 
         @Test

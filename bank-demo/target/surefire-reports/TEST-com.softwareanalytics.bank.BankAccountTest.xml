@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.softwareanalytics.bank.BankAccountTest" time="0.09" tests="0" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.softwareanalytics.bank.BankAccountTest" time="0.112" tests="0" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\Users\NYUAD\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.2.10-hotspot\bin"/>
-    <property name="sun.java.command" value="C:\Users\NYUAD\AppData\Local\Temp\surefire8388502166850284710\surefirebooter-20260327225056734_3.jar C:\Users\NYUAD\AppData\Local\Temp\surefire8388502166850284710 2026-03-27T22-50-56_621-jvmRun1 surefire-20260327225056734_1tmp surefire_0-20260327225056734_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\NYUAD\AppData\Local\Temp\surefire3744757184108684931\surefirebooter-20260327233712745_3.jar C:\Users\NYUAD\AppData\Local\Temp\surefire3744757184108684931 2026-03-27T23-37-12_602-jvmRun1 surefire-20260327233712745_1tmp surefire_0-20260327233712745_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="T:\handson3\SAhandons-testing-MuhammadArhumAzeem\bank-demo\target\test-classes;T:\handson3\SAhandons-testing-MuhammadArhumAzeem\bank-demo\target\classes;C:\Users\NYUAD\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.1\junit-jupiter-5.10.1.jar;C:\Users\NYUAD\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.1\junit-jupiter-api-5.10.1.jar;C:\Users\NYUAD\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\NYUAD\.m2\repository\org\junit\platform\junit-platform-commons\1.10.1\junit-platform-commons-1.10.1.jar;C:\Users\NYUAD\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\NYUAD\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.1\junit-jupiter-params-5.10.1.jar;C:\Users\NYUAD\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.1\junit-jupiter-engine-5.10.1.jar;C:\Users\NYUAD\.m2\repository\org\junit\platform\junit-platform-engine\1.10.1\junit-platform-engine-1.10.1.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -30,7 +30,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\NYUAD\AppData\Local\Temp\surefire8388502166850284710\surefirebooter-20260327225056734_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\NYUAD\AppData\Local\Temp\surefire3744757184108684931\surefirebooter-20260327233712745_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="25.0.2+10-LTS"/>
@@ -60,11 +60,20 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="withdrawInsufficientFunds" classname="withdraw" time="0.03"/>
+  <testcase name="withdrawWhenFrozenThrows" classname="withdraw" time="0.026"/>
+  <testcase name="withdrawZeroThrows" classname="withdraw" time="0.002"/>
+  <testcase name="withdrawInsufficientFunds" classname="withdraw" time="0.004"/>
   <testcase name="withdrawHappyPath" classname="withdraw" time="0.002"/>
-  <testcase name="withdrawNegativeAmount" classname="withdraw" time="0.002"/>
+  <testcase name="withdrawNegativeAmount" classname="withdraw" time="0.001"/>
   <testcase name="withdrawExactBalanceToZero" classname="withdraw" time="0.001"/>
-  <testcase name="depositHappyPath" classname="deposit" time="0.001"/>
+  <testcase name="negativeRateThrows" classname="Interest" time="0.002"/>
+  <testcase name="applyInterestZeroBalance" classname="Interest" time="0.001"/>
+  <testcase name="applyInterestPositiveBalance" classname="Interest" time="0.002"/>
+  <testcase name="freezeAndUnfreeze" classname="Freeze" time="0.002"/>
+  <testcase name="transferHappyPath" classname="Transfer" time="0.001"/>
+  <testcase name="transferToNullThrows" classname="Transfer" time="0.002"/>
+  <testcase name="transferToSelfThrows" classname="Transfer" time="0.001"/>
+  <testcase name="depositHappyPath" classname="deposit" time="0.0"/>
   <testcase name="depositMultipleTimes" classname="deposit" time="0.001"/>
   <testcase name="constructorWithValidArguments" classname="Constructor" time="0.002"/>
 </testsuite>

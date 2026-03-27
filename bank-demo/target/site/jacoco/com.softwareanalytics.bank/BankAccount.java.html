@@ -35,8 +35,8 @@ public class BankAccount {
 <span class="fc" id="L35">    }</span>
 
     public void withdraw(double amount) {
-<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (frozen) {</span>
-<span class="nc" id="L39">            throw new IllegalStateException(&quot;account is frozen&quot;);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (frozen) {</span>
+<span class="fc" id="L39">            throw new IllegalStateException(&quot;account is frozen&quot;);</span>
         }
 <span class="fc bfc" id="L41" title="All 2 branches covered.">        if (amount &lt;= 0) {</span>
 <span class="fc" id="L42">            throw new IllegalArgumentException(&quot;amount must be positive&quot;);</span>
@@ -48,32 +48,32 @@ public class BankAccount {
 <span class="fc" id="L48">    }</span>
 
     public void transfer(BankAccount target, double amount) {
-<span class="nc bnc" id="L51" title="All 2 branches missed.">        if (target == null) {</span>
-<span class="nc" id="L52">            throw new IllegalArgumentException(&quot;target cannot be null&quot;);</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (target == null) {</span>
+<span class="fc" id="L52">            throw new IllegalArgumentException(&quot;target cannot be null&quot;);</span>
         }
-<span class="nc bnc" id="L54" title="All 2 branches missed.">        if (target == this) {</span>
-<span class="nc" id="L55">            throw new IllegalArgumentException(&quot;cannot transfer to self&quot;);</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (target == this) {</span>
+<span class="fc" id="L55">            throw new IllegalArgumentException(&quot;cannot transfer to self&quot;);</span>
         }
-<span class="nc" id="L57">        withdraw(amount);</span>
-<span class="nc" id="L58">        target.deposit(amount);</span>
-<span class="nc" id="L59">    }</span>
+<span class="fc" id="L57">        withdraw(amount);</span>
+<span class="fc" id="L58">        target.deposit(amount);</span>
+<span class="fc" id="L59">    }</span>
 
     public void freeze() {
-<span class="nc" id="L62">        frozen = true;</span>
-<span class="nc" id="L63">    }</span>
+<span class="fc" id="L62">        frozen = true;</span>
+<span class="fc" id="L63">    }</span>
 
     public void unfreeze() {
-<span class="nc" id="L66">        frozen = false;</span>
-<span class="nc" id="L67">    }</span>
+<span class="fc" id="L66">        frozen = false;</span>
+<span class="fc" id="L67">    }</span>
 
     public void applyMonthlyInterest(double annualRatePercent) {
-<span class="nc bnc" id="L70" title="All 2 branches missed.">        if (annualRatePercent &lt; 0) {</span>
-<span class="nc" id="L71">            throw new IllegalArgumentException(&quot;rate cannot be negative&quot;);</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (annualRatePercent &lt; 0) {</span>
+<span class="fc" id="L71">            throw new IllegalArgumentException(&quot;rate cannot be negative&quot;);</span>
         }
-<span class="nc bnc" id="L73" title="All 2 branches missed.">        if (balance &gt; 0) {</span>
-<span class="nc" id="L74">            balance += balance * (annualRatePercent / 100.0 / 12.0);</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (balance &gt; 0) {</span>
+<span class="fc" id="L74">            balance += balance * (annualRatePercent / 100.0 / 12.0);</span>
         }
-<span class="nc" id="L76">    }</span>
+<span class="fc" id="L76">    }</span>
 
     public double getBalance() {
 <span class="fc" id="L79">        return balance;</span>
